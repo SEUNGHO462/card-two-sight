@@ -38,4 +38,4 @@ run {
     if (org.gradle.internal.os.OperatingSystem.current().isMacOsX()) {
         jvmArgs += "-XstartOnFirstThread"
     }
-}//커밋29
+}//커밋30
