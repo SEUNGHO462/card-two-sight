@@ -111,7 +111,7 @@ public final class TutorialCoach {
             }
             case ROULETTE_RESULT->{
                 if(!(screen instanceof RouletteScreen r)||!r.isResultReady()||me.acknowledged)return null;
-                return new Step("shot-result","목숨 3개가 모두 없어지면 패배, 둘 다 9라운드를 버티면 숫자 대결을 더 많이 이긴 쪽이 승리합니다.\n다음 라운드부터 같은 순서가 반복돼요. 이제 직접 해 보세요!","roulette-next");
+                return new Step("shot-result","목숨 3개가 모두 없어지면 패배, 둘 다 9라운드를 버티면 숫자 대결을 더 많이 이긴 쪽이 승리합니다.\n기본 안내가 끝났어요. [직접 플레이 시작]을 눌러 다음 라운드부터 혼자 진행해 보세요!","roulette-next");
             }
             case FINAL->{
                 return new Step("final","튜토리얼 완료! [다시 하기]로 한 판 더 하거나, 메인으로 가서 온라인 대전을 시작해 보세요.",names("rematch","result-home"));
