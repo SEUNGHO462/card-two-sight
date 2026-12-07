@@ -32,4 +32,11 @@ class RecordStoreTest {
             assertTrue(restored.hostLocally);assertEquals("192.168.0.42",restored.serverHost);assertEquals(55001,restored.serverPort);assertEquals(55002,restored.localServerPort);assertEquals(7,restored.wins);
         } finally {if(previous==null)System.clearProperty("c2s.dataDir");else System.setProperty("c2s.dataDir",previous);}
     }
+    @Test void olderRecordFilesKeepExistingRecordsAndUseDefaultConnectionSettings() throws Exception {
+        String previous=System.getProperty("c2s.dataDir");System.setProperty("c2s.dataDir",directory.toString());
+        try {
+            Files.writeString(directory.resolve("기록.json"),"{\"닉네임\":\"기존 사용자\",\"승리\":3}");
+            RecordStore restored=new RecordStore();assertEquals("기존 사용자",restored.nickname);assertEquals(3,restored.wins);assertEquals("",restored.serverHost);assertEquals(54555,restored.serverPort);assertEquals(54555,restored.localServerPort);assertTrue(restored.hostLocally);
+        } finally {if(previous==null)System.clearProperty("c2s.dataDir");else System.setProperty("c2s.dataDir",previous);}
+    }
 }
