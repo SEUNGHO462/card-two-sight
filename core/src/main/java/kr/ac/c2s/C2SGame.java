@@ -53,7 +53,8 @@ public final class C2SGame extends Game {
             gateway=new SocketGameGateway(host,port,Gdx.app::postRunnable);bind(id);
             send(Command.enter(create?Action.CREATE:Action.JOIN,records.nickname,records.character,password));
             toast("서버에 연결하는 중입니다…");
-        }catch(Exception e){connecting=false;toast("서버를 열지 못했습니다. 포트가 이미 사용 중인지 확인하세요.");}
+        }catch(java.net.BindException e){connecting=false;toast("이 포트에서 서버가 이미 실행 중입니다. ‘다른 서버에 접속’에서 127.0.0.1로 연결하거나 다른 포트를 사용하세요.");}
+        catch(Exception e){connecting=false;toast("서버를 열지 못했습니다. 포트와 서버 실행 환경을 확인하세요.");}
     }
     private void bind(long generation){gateway.setListener(event->{if(generation!=connectionGeneration)return;if("HISTORY".equals(event.type)){showDatabaseHistory(event.records);}else if("STATE".equals(event.type)){connecting=false;accept(event.state);}else{toast(event.message);connecting=false;if("CLOSED".equals(event.type)){disconnect();go(new ConnectionScreen(this));}}});}
     /** 튜토리얼 모드일 때만 존재한다. 연습 경기 위에 단계별 설명을 띄운다. */
