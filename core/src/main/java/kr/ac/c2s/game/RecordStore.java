@@ -23,6 +23,8 @@ public final class RecordStore {
         try {
             JsonObject o=JsonParser.parseString(Files.readString(file,StandardCharsets.UTF_8)).getAsJsonObject();
             nickname=text(o,"닉네임",nickname);character=text(o,"캐릭터",character);
+            serverHost=text(o,"최근서버주소",serverHost);
+            serverPort=validPort(number(o,"최근서버포트",54555));localServerPort=validPort(number(o,"내서버포트",54555));
             wins=number(o,"승리",0);losses=number(o,"패배",0);draws=number(o,"무승부",0);
             volume=o.has("음량")?Math.max(0,Math.min(1,o.get("음량").getAsFloat())):volume;
             sound=!o.has("효과음")||o.get("효과음").getAsBoolean();
@@ -30,6 +32,7 @@ public final class RecordStore {
             if(o.has("기록한경기"))for(JsonElement e:o.getAsJsonArray("기록한경기"))recorded.add(e.getAsString());
         }catch(Exception e){lastError="기록 파일을 읽지 못했습니다. 새 기록으로 시작합니다.";}
     }
+    private static int validPort(int port){return port>=1024&&port<=65535?port:54555;}
     private static String text(JsonObject o,String k,String fallback){return o.has(k)?o.get(k).getAsString():fallback;}
     private static int number(JsonObject o,String k,int fallback){return o.has(k)?Math.max(0,o.get(k).getAsInt()):fallback;}
     public void record(Snapshot s) {
