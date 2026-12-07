@@ -33,6 +33,11 @@ public final class TutorialPreviewTour {
             else if(!offered){offered=true;capture("00-menu");click("tutorial");}
             return;
         }
+        if(Boolean.getBoolean("c2s.tutorialFinishPreview")&&app.tutorial==null){
+            if(app.state==null||app.state.round!=2||app.state.phase!=Phase.BET_SELECT||find("tutorial-guide")!=null)
+                throw new IllegalStateException("Tutorial finish did not preserve the game at round 2");
+            capture("tutorial-finished-playing");dir.child("PASS.txt").writeString("Tutorial finish removed the guide and continued the same game at round 2.",false,"UTF-8");Gdx.app.exit();return;
+        }
         if(app.tutorial==null)throw new IllegalStateException("Tutorial mode not active");
         for(int i=0;i<3;i++)app.getScreen().render(.05f);
         Actor bubble=find("tutorial-bubble");
@@ -42,6 +47,9 @@ public final class TutorialPreviewTour {
             log.append(name).append(" : ").append(lastText.replace('\n',' ')).append('\n');capture(name);return;
         }
         Snapshot s=app.state;if(s==null)return;
+        if(Boolean.getBoolean("c2s.tutorialFinishPreview")&&find("tutorial-finish")!=null&&find("tutorial-finish").isVisible()){
+            capture("tutorial-complete-button");click("tutorial-finish");return;
+        }
         // 2라운드 베팅에서 건너뛰기를 확인: 한 번은 취소, 한 번은 확정한 뒤 말풍선 레이어가 사라졌는지 본다.
         if(s.round>=2&&s.phase==Phase.BET_SELECT&&skipStep<2){
             switch(skipStep++){
