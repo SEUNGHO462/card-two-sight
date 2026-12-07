@@ -127,6 +127,8 @@ public final class TutorialCoach {
         private final BaseScreen screen;
         private final Table bubble=new Table();
         private final Label text;
+        private final TextButton finish;
+        private final Cell<TextButton> finishCell;
         private final Image tail=new Image();
         private final java.util.List<Image> rings=new ArrayList<>();
         private float t;
@@ -135,7 +137,17 @@ public final class TutorialCoach {
             if(ring==null)makeTextures();
             bubble.setBackground(app.theme.panel());bubble.pad(10,14,8,14);bubble.setTouchable(Touchable.childrenOnly);bubble.setName("tutorial-bubble");
             text=new Label("",app.theme.skin,"small");text.setTouchable(Touchable.disabled);text.setColor(Color.valueOf("fff2dc"));text.setWrap(true);text.setAlignment(Align.topLeft);text.setName("tutorial-text");
-            bubble.add(text).width(440).left();
+            bubble.add(text).width(440).left().row();
+            finish=new TextButton("직접 플레이 시작",app.theme.skin,"small");finish.setName("tutorial-finish");
+            finish.addListener(new ChangeListener(){@Override public void changed(ChangeEvent e,Actor actor){
+                Snapshot state=app.state;
+                if(state==null||state.phase!=Phase.ROULETTE_RESULT||state.me().acknowledged)return;
+                Actor next=find(screen,"roulette-next");
+                if(!(next instanceof TextButton button)||button.isDisabled())return;
+                stop();app.tutorial=null;
+                button.fire(new ChangeListener.ChangeEvent());
+            }});
+            finishCell=bubble.add(finish).width(300).height(0);finish.setVisible(false);
             tail.setTouchable(Touchable.disabled);
             addActor(tail);addActor(bubble);
             // 건너뛰기는 말풍선과 떨어진 왼쪽 아래 구석에 작게 두고, 누르면 확인창을 한 번 더 띄운다.
@@ -170,6 +182,8 @@ public final class TutorialCoach {
             if(hide){bubble.setVisible(false);tail.setVisible(false);return;}
             if(step.key.equals("final"))done.add("final");
             text.setText(step.text);
+            boolean completed=step.key.equals("shot-result");
+            finish.setVisible(completed);finishCell.height(completed?48:0).padTop(completed?8:0);
             Rectangle anchor=bounds(step.anchor);
             float pulse=.55f+.45f*(float)Math.sin(t*5);
             if(anchor!=null)ringAround(anchor,pulse);
