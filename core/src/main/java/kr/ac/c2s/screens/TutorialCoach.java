@@ -134,7 +134,7 @@ public final class TutorialCoach {
             this.screen=screen;setTouchable(Touchable.childrenOnly);setName("tutorial-guide");
             if(ring==null)makeTextures();
             bubble.setBackground(app.theme.panel());bubble.pad(10,14,8,14);bubble.setTouchable(Touchable.childrenOnly);bubble.setName("tutorial-bubble");
-            text=new Label("",app.theme.skin,"body");text.setColor(Color.valueOf("fff2dc"));text.setWrap(true);text.setAlignment(Align.topLeft);text.setName("tutorial-text");
+            text=new Label("",app.theme.skin,"small");text.setTouchable(Touchable.disabled);text.setColor(Color.valueOf("fff2dc"));text.setWrap(true);text.setAlignment(Align.topLeft);text.setName("tutorial-text");
             bubble.add(text).width(440).left();
             tail.setTouchable(Touchable.disabled);
             addActor(tail);addActor(bubble);
