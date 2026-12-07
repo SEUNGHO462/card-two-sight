@@ -21,4 +21,15 @@ class RecordStoreTest {
             s.matchId="draw-match";s.winner=-1;restored.record(s);assertEquals(1,new RecordStore().draws);
         } finally {if(previous==null)System.clearProperty("c2s.dataDir");else System.setProperty("c2s.dataDir",previous);}
     }
+
+    @Test void connectionPreferencesSurviveRestartWithoutOverwritingRemoteAddress() throws Exception {
+        String previous=System.getProperty("c2s.dataDir");System.setProperty("c2s.dataDir",directory.toString());
+        try {
+            RecordStore store=new RecordStore();store.nickname="연결 설정";store.wins=7;
+            store.serverHost="192.168.0.42";store.serverPort=55001;store.localServerPort=55002;store.hostLocally=false;store.save();
+            RecordStore restored=new RecordStore();assertEquals("192.168.0.42",restored.serverHost);assertEquals(55001,restored.serverPort);assertFalse(restored.hostLocally);
+            restored.hostLocally=true;restored.save();restored=new RecordStore();
+            assertTrue(restored.hostLocally);assertEquals("192.168.0.42",restored.serverHost);assertEquals(55001,restored.serverPort);assertEquals(55002,restored.localServerPort);assertEquals(7,restored.wins);
+        } finally {if(previous==null)System.clearProperty("c2s.dataDir");else System.setProperty("c2s.dataDir",previous);}
+    }
 }
