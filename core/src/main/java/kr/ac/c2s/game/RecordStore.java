@@ -42,6 +42,8 @@ public final class RecordStore {
     }
     public void save() {
         JsonObject o=new JsonObject();o.addProperty("닉네임",nickname);o.addProperty("캐릭터",character);
+        o.addProperty("최근서버주소",serverHost);o.addProperty("최근서버포트",serverPort);
+        o.addProperty("내서버포트",localServerPort);
         o.addProperty("승리",wins);o.addProperty("패배",losses);o.addProperty("무승부",draws);
         o.addProperty("음량",volume);o.addProperty("효과음",sound);o.addProperty("배경음악",music);
         JsonArray ids=new JsonArray();recorded.forEach(ids::add);o.add("기록한경기",ids);
