@@ -12,6 +12,9 @@ public final class RecordStore {
     public String nickname="플레이어", character="male_handsome";
     public float volume=.45f; public boolean sound=true, music=true;
     public int wins,losses,draws;
+    public String serverHost="";
+    public int serverPort=54555,localServerPort=54555;
+    public boolean hostLocally=true;
     private final Set<String> recorded=new LinkedHashSet<>();
     public String lastError="";
     public RecordStore() {
