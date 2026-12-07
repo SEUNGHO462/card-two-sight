@@ -182,6 +182,9 @@ public final class TutorialCoach {
             if(step.key.startsWith("loadout-")){
                 bubble.setPosition(30,48);tail.setVisible(false);bubble.toFront();return;
             }
+            if(step.key.startsWith("tile-")){
+                bubble.setPosition((W-bw)/2,326);tail.setVisible(false);bubble.toFront();return;
+            }
             float cx=anchor.x+anchor.width/2;
             // 카드 선택 화면은 버튼 위에 카드 설명이 있어 말풍선을 버튼 아래에 둔다.
             boolean preferBelow=step.key.startsWith("loadout-")&&!step.key.equals("loadout-confirm");
