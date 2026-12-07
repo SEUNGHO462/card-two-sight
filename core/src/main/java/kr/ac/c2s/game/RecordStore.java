@@ -25,6 +25,7 @@ public final class RecordStore {
             nickname=text(o,"닉네임",nickname);character=text(o,"캐릭터",character);
             serverHost=text(o,"최근서버주소",serverHost);
             serverPort=validPort(number(o,"최근서버포트",54555));localServerPort=validPort(number(o,"내서버포트",54555));
+            hostLocally=!o.has("내PC서버모드")||o.get("내PC서버모드").getAsBoolean();
             wins=number(o,"승리",0);losses=number(o,"패배",0);draws=number(o,"무승부",0);
             volume=o.has("음량")?Math.max(0,Math.min(1,o.get("음량").getAsFloat())):volume;
             sound=!o.has("효과음")||o.get("효과음").getAsBoolean();
@@ -43,7 +44,7 @@ public final class RecordStore {
     public void save() {
         JsonObject o=new JsonObject();o.addProperty("닉네임",nickname);o.addProperty("캐릭터",character);
         o.addProperty("최근서버주소",serverHost);o.addProperty("최근서버포트",serverPort);
-        o.addProperty("내서버포트",localServerPort);
+        o.addProperty("내서버포트",localServerPort);o.addProperty("내PC서버모드",hostLocally);
         o.addProperty("승리",wins);o.addProperty("패배",losses);o.addProperty("무승부",draws);
         o.addProperty("음량",volume);o.addProperty("효과음",sound);o.addProperty("배경음악",music);
         JsonArray ids=new JsonArray();recorded.forEach(ids::add);o.add("기록한경기",ids);
