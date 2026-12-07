@@ -178,6 +178,10 @@ public final class TutorialCoach {
             float bw=bubble.getWidth(),bh=bubble.getHeight();
             float W=BaseScreen.W,H=BaseScreen.H;
             if(anchor==null){bubble.setPosition((W-bw)/2,H-170-bh);tail.setVisible(false);bubble.toFront();return;}
+            // Keep the guide outside the card art and all selection buttons.
+            if(step.key.startsWith("loadout-")){
+                bubble.setPosition(30,48);tail.setVisible(false);bubble.toFront();return;
+            }
             float cx=anchor.x+anchor.width/2;
             // 카드 선택 화면은 버튼 위에 카드 설명이 있어 말풍선을 버튼 아래에 둔다.
             boolean preferBelow=step.key.startsWith("loadout-")&&!step.key.equals("loadout-confirm");
