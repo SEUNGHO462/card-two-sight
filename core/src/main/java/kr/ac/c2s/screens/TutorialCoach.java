@@ -133,9 +133,9 @@ public final class TutorialCoach {
         Guide(BaseScreen screen){
             this.screen=screen;setTouchable(Touchable.childrenOnly);setName("tutorial-guide");
             if(ring==null)makeTextures();
-            bubble.setBackground(app.theme.panel());bubble.pad(16,22,12,22);bubble.setTouchable(Touchable.childrenOnly);bubble.setName("tutorial-bubble");
+            bubble.setBackground(app.theme.panel());bubble.pad(10,14,8,14);bubble.setTouchable(Touchable.childrenOnly);bubble.setName("tutorial-bubble");
             text=new Label("",app.theme.skin,"body");text.setColor(Color.valueOf("fff2dc"));text.setWrap(true);text.setAlignment(Align.topLeft);text.setName("tutorial-text");
-            bubble.add(text).width(540).left();
+            bubble.add(text).width(440).left();
             tail.setTouchable(Touchable.disabled);
             addActor(tail);addActor(bubble);
             // 건너뛰기는 말풍선과 떨어진 왼쪽 아래 구석에 작게 두고, 누르면 확인창을 한 번 더 띄운다.
